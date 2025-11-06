@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('images/c2bkk.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      scroll-behavior: smooth;
+}
+</style>
+  <title>Foodies Restaurant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans p-6">
+  <nav class="flex justify-center space-x-6 mb-8">
+    <button onclick="showPage('home')" class="text-blue-600 hover:underline">Home</button>
+    <button onclick="showPage('menu')" class="text-blue-600 hover:underline">Menu</button>
+    <button onclick="showPage('feedback')" class="text-blue-600 hover:underline">Feedback</button>
+  </nav>
+
+  <section id="home" class="page">
+    <h1 class="text-4xl font-bold text-center mb-4"> Welcome to Foodies Restaurant</h1>
+    <p class="text-center text-lg text-gray-600">Delicious meals served with love. Explore our menu and share your thoughts!</p>
+  </section>
+
+  <section id="menu" class="page hidden">
+    <h2 class="text-2xl font-semibold mb-4">Menu</h2>
+    <table class="table-auto w-full border border-gray-300">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="px-4 py-2 text-left">Dish</th>
+          <th class="px-4 py-2 text-left">Description</th>
+          <th class="px-4 py-2 text-left">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t">
+          <td class="px-4 py-2">Margherita Pizza</td>
+          <td class="px-4 py-2">Classic cheese & tomato</td>
+          <td class="px-4 py-2">₹250</td>
+        </tr>
+        <tr class="border-t">
+          <td class="px-4 py-2">Paneer Tikka</td>
+          <td class="px-4 py-2">Spicy grilled cottage cheese</td>
+          <td class="px-4 py-2">₹180</td>
+        </tr>
+        <tr class="border-t">
+          <td class="px-4 py-2">Masala Dosa</td>
+          <td class="px-4 py-2">Crispy dosa with potato filling</td>
+          <td class="px-4 py-2">₹120</td>
+        </tr>
+        <tr class="border-t">
+          <td class="px-4 py-2">Biryani</td>
+          <td class="px-4 py-2">Both mutton and chicken</td>
+          <td class="px-4 py-2">₹220</td>
+        </tr>
+        <tr class="border-t">
+          <td class="px-4 py-2">Fired Rice</td>
+          <td class="px-4 py-2">Cripsy chicken fries in it</td>
+          <td class="px-4 py-2">₹150</td>
+        </tr>
+        <tr class="border-t">
+          <td class="px-4 py-2">Butter Naan(2) </td>
+          <td class="px-4 py-2">Classic butter</td>
+          <td class="px-4 py-2">₹50</td>
+        </tr>
+        <tr class="border-t">
+          <td class="px-4 py-2">Porotta(2)</td>
+          <td class="px-4 py-2">Crispy and soft</td>
+          <td class="px-4 py-2">₹50</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </section>
+
+  <section id="feedback" class="page hidden">
+    <h2 class="text-2xl font-semibold mb-4">Feedback</h2>
+    <form id="feedbackForm" class="space-y-4">
+      <input type="text" id="name" placeholder="Your Name" class="w-full p-2 border rounded" />
+      <textarea id="message" placeholder="Your Feedback" class="w-full p-2 border rounded"></textarea>
+      <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Submit</button>
+    </form>
+    <div id="feedbackList" class="mt-6 space-y-4"></div>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.add('hidden');
+      });
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    const form = document.getElementById('feedbackForm');
+    const feedbackList = document.getElementById('feedbackList');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !message) {
+        alert('Please fill out both fields.');
+        return;
+      }
+      const feedbackItem = document.createElement('div');
+      feedbackItem.className = 'p-4 bg-white border rounded shadow';
+      feedbackItem.innerHTML = `<strong>${name}</strong><p>${message}</p>`;
+      feedbackList.appendChild(feedbackItem);
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
